@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-28T06:43:08.159958+00:00",
+  "working_directory": "/home/penguin/Documentos/investigacion/formalizacion",
+  "scope": "Clean build of all local modules; pinned dependency cache retained",
+  "lean_num_threads": 2,
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/home/penguin/Documentos/investigacion/.local/lean-4.19.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.10121255699959875
+    },
+    {
+      "label": "lake-version",
+      "argv": [
+        "/home/penguin/Documentos/investigacion/.local/lean-4.19.0-linux/bin/lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.08974365200083412
+    },
+    {
+      "label": "clean",
+      "argv": [
+        "/home/penguin/Documentos/investigacion/.local/lean-4.19.0-linux/bin/lake",
+        "clean",
+        "research_lab"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.1042170099990471
+    },
+    {
+      "label": "build",
+      "argv": [
+        "/home/penguin/Documentos/investigacion/.local/lean-4.19.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 51.98735717500131
+    },
+    {
+      "label": "axioms",
+      "argv": [
+        "/home/penguin/Documentos/investigacion/.local/lean-4.19.0-linux/bin/lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.666683983999974
+    }
+  ],
+  "source_sha256": {
+    "formalizacion/Audit.lean": "055243fbdcfe771b0dc2971a9cb14714d9e86538d69947daf9237928b06b52a8",
+    "formalizacion/ResearchLab.lean": "a99f3eb67973e7d4dc703c8f1b97be261c94aecb53cb3ea9c3060381331cf802",
+    "formalizacion/ResearchLab/Coefficients.lean": "605e462829fbfe03b488752df6e13cc19d354ee6dad86085cc67ef1f3ccf6ec3",
+    "formalizacion/ResearchLab/FiniteCases.lean": "907c0be810397028dc14c8a6b72d43c3ba7f803c057067e7c4d06e8036343a8a",
+    "formalizacion/ResearchLab/GalvinBounds.lean": "0f203c377dca8434c027fc1ff08f1ac125d17ace810e38895e2cee4f32c69475",
+    "formalizacion/ResearchLab/GalvinDefinitions.lean": "f3efb30a56d795cb242385fb3192f0e7e2ec0fbf274c1b31da68bd533364fe45",
+    "formalizacion/ResearchLab/Main.lean": "25c0aa5678ccc298d0ae88a1c68214e962580dae289e21dffd226b8057f96623",
+    "formalizacion/ResearchLab/Reflection.lean": "9a569fe3b48f3f44baee2c6618e47f184143f76ce6ce3c5df6406fd80a78d2f5",
+    "formalizacion/ResearchLab/TailCounts.lean": "f5962524440c35c12661c46ab9534d77334864d4a23b0f3bf07c1e58bf53dd3b",
+    "formalizacion/ResearchLab/Threshold.lean": "6c3cf2abe7aed645587ac921bed07694a58530a18ff2c66b980128beea484808",
+    "formalizacion/ResearchLab/TreeModel.lean": "3436720775891f6bb7e286833d22aee3a7f945f1463644c9c5d4b5adb32ea531",
+    "formalizacion/ResearchLab/TreeTheorems.lean": "9371f3e47f77f9fe5857bd18536a35f672da3d140ae91e553c13f55287901300",
+    "formalizacion/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "formalizacion/lakefile.toml": "284a35d12bcc0546d4752673739e8f3fbe99189bbc3e4c3618cca2a3145fb83e",
+    "formalizacion/lake-manifest.json": "077ce57afaea387fbd5675cdb44ce2cf5858e2b49a24fbba67d8f179ff3f8a8f"
+  },
+  "clean_local_olean_count": 0,
+  "axioms": {
+    "ResearchLab.TreeModel.independent_iff_no_adj": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResearchLab.TreeModel.independentEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.TreeModel.card_toFinset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.TreeModel.countPolynomial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.TreeModel.countPolynomial_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.galvinPolynomial_coeff_tailCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.f2_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.strict_failure_of_coefficient_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.four_mul_cube_le_two_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.finite_diagonal_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.tree_effective_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResearchLab.tree_diagonal_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "elapsed_seconds": 58.95023344999936,
+  "child_cpu_seconds": 116.601528,
+  "max_child_rss_kib": 1601744
+}

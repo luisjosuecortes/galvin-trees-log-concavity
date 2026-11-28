@@ -1,0 +1,328 @@
+{
+  "status": "EXACT_FINITE_CHECK_ONLY",
+  "domain": {
+    "m_equals_t": true,
+    "t_min": 0,
+    "t_max": 16
+  },
+  "method": "literal-tree dynamic programming versus independent polynomial formula and weighted-deficit sum",
+  "python": "3.12.3",
+  "seconds": 0.22123432800071896,
+  "negative_control_detected": true,
+  "cases": [
+    {
+      "t": 0,
+      "vertices": 1,
+      "degree": 1,
+      "all_failure_indices": [],
+      "tree_equals_formula": true,
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "t": 1,
+      "vertices": 4,
+      "degree": 2,
+      "all_failure_indices": [],
+      "tree_equals_formula": true,
+      "coefficients": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "t": 2,
+      "vertices": 11,
+      "degree": 6,
+      "all_failure_indices": [],
+      "tree_equals_formula": true,
+      "index": 6,
+      "triple": [
+        "28",
+        "1",
+        "0"
+      ],
+      "gap": "-1",
+      "strict_failure": false,
+      "sufficient_condition": false,
+      "coefficients": [
+        1,
+        11,
+        45,
+        86,
+        78,
+        28,
+        1
+      ]
+    },
+    {
+      "t": 3,
+      "vertices": 22,
+      "degree": 12,
+      "all_failure_indices": [],
+      "tree_equals_formula": true,
+      "index": 11,
+      "triple": [
+        "920",
+        "33",
+        "1"
+      ],
+      "gap": "-169",
+      "strict_failure": false,
+      "sufficient_condition": false,
+      "coefficients": [
+        1,
+        22,
+        210,
+        1150,
+        4017,
+        9390,
+        14937,
+        16038,
+        11193,
+        4646,
+        920,
+        33,
+        1
+      ]
+    },
+    {
+      "t": 4,
+      "vertices": 37,
+      "degree": 20,
+      "all_failure_indices": [
+        18
+      ],
+      "tree_equals_formula": true,
+      "index": 18,
+      "triple": [
+        "106768",
+        "2552",
+        "80"
+      ],
+      "gap": "2028736",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 5,
+      "vertices": 56,
+      "degree": 30,
+      "all_failure_indices": [
+        27
+      ],
+      "tree_equals_formula": true,
+      "index": 27,
+      "triple": [
+        "46769362",
+        "573580",
+        "14140"
+      ],
+      "gap": "332324762280",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 6,
+      "vertices": 79,
+      "degree": 42,
+      "all_failure_indices": [
+        38
+      ],
+      "tree_equals_formula": true,
+      "index": 38,
+      "triple": [
+        "83322125032",
+        "422197785",
+        "7296260"
+      ],
+      "gap": "429688918327074095",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 7,
+      "vertices": 106,
+      "degree": 56,
+      "all_failure_indices": [
+        51
+      ],
+      "tree_equals_formula": true,
+      "index": 51,
+      "triple": [
+        "622780374157748",
+        "1107683426668",
+        "12531394036"
+      ],
+      "gap": "6577343692743289276808704",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 8,
+      "vertices": 137,
+      "degree": 72,
+      "all_failure_indices": [
+        66
+      ],
+      "tree_equals_formula": true,
+      "index": 66,
+      "triple": [
+        "19402534075902636352",
+        "10952427197029024",
+        "77304446872128"
+      ],
+      "gap": "1379946503149047448376703130004480",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 9,
+      "vertices": 172,
+      "degree": 90,
+      "all_failure_indices": [
+        83
+      ],
+      "tree_equals_formula": true,
+      "index": 83,
+      "triple": [
+        "2479111809163978770975230",
+        "421591167397028946168",
+        "1790067642404716056"
+      ],
+      "gap": "4260038719060664141032431571757209717408656",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 10,
+      "vertices": 211,
+      "degree": 110,
+      "all_failure_indices": [
+        102
+      ],
+      "tree_equals_formula": true,
+      "index": 102,
+      "triple": [
+        "1283603749562011372359806767576",
+        "64216459435731614034570780",
+        "159427382112263524244640"
+      ],
+      "gap": "200517831799696036563845111840454532318760846613984240",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 11,
+      "vertices": 254,
+      "degree": 132,
+      "all_failure_indices": [
+        123
+      ],
+      "tree_equals_formula": true,
+      "index": 123,
+      "triple": [
+        "2675381923106979860632217674240658988",
+        "38964345059189277234705679556955",
+        "55312156595885124894064832715"
+      ],
+      "gap": "146462923698801998289622726990265069286386074406173610552492320395",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 12,
+      "vertices": 301,
+      "degree": 156,
+      "all_failure_indices": [
+        146
+      ],
+      "tree_equals_formula": true,
+      "index": 146,
+      "triple": [
+        "22373741264684822876532253766685751718668912",
+        "94336489857095468298101433156749539464",
+        "75238976921228263452923393220163184"
+      ],
+      "gap": "1674478029336595972013554607102191966504641359456988263003301970527859814328512",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 13,
+      "vertices": 352,
+      "degree": 182,
+      "all_failure_indices": [
+        171
+      ],
+      "tree_equals_formula": true,
+      "index": 171,
+      "triple": [
+        "749563224683949722302635854647171108124402209832544",
+        "910941828104601330640051928640922808311719104",
+        "402589191262472026820225437646940745241152"
+      ],
+      "gap": "300936237411411375160493239129199418788324543014460633250060248628925578941873165447019087872",
+      "strict_failure": true,
+      "sufficient_condition": false
+    },
+    {
+      "t": 14,
+      "vertices": 407,
+      "degree": 210,
+      "all_failure_indices": [
+        198
+      ],
+      "tree_equals_formula": true,
+      "index": 198,
+      "triple": [
+        "100523319776336971579603424992021315490002877612043527112264",
+        "35047382137323792864048991243857276088998441765936792",
+        "8489589254046209558135130495248842411643565553792"
+      ],
+      "gap": "852173376359561572722997376482800926516468990399553488499316120267552263389002620576946006111575434375653824",
+      "strict_failure": true,
+      "sufficient_condition": true
+    },
+    {
+      "t": 15,
+      "vertices": 466,
+      "degree": 240,
+      "all_failure_indices": [
+        227
+      ],
+      "tree_equals_formula": true,
+      "index": 227,
+      "triple": [
+        "53945254533309599303531801190966957734609068834723570651092674572652",
+        "5367546303964408005227074359465840387683254658922634727146080",
+        "706430558668509001693307953785983219265136485447083119880"
+      ],
+      "gap": "38079765744155616099848566719039246134535522628447685207101784800713390811683271940086655480598004105041327085683940226155360",
+      "strict_failure": true,
+      "sufficient_condition": true
+    },
+    {
+      "t": 16,
+      "vertices": 529,
+      "degree": 272,
+      "all_failure_indices": [
+        258
+      ],
+      "tree_equals_formula": true,
+      "index": 258,
+      "triple": [
+        "115820827315664654877412216399560071189695454862830048729771619659160733879552",
+        "3270355855377390504988337812254049431991656063713362324336043872791680",
+        "232204418673423842952514881542450613044221423197946056160053838080"
+      ],
+      "gap": "26883412649688118910314502878894521334062615085096374735607482989038097647736444472773628805093642747732538302002262200415784865153989353717760",
+      "strict_failure": true,
+      "sufficient_condition": true
+    }
+  ],
+  "script_sha256": "daadb0fe01d5facc93ed62ff2d418f5f0679b959d4bee5b0811ae51e5d0607ed"
+}

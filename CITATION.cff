@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this article or its formal proof, please cite the work below."
+title: "An effective criterion for log-concavity failure in Galvin's trees"
+url: "https://github.com/luisjosuecortes/galvin-trees-log-concavity"
+authors:
+  - family-names: "Cortés Anzurez"
+    given-names: "Luis Josué"
+    website: "https://github.com/luisjosuecortes"
+abstract: >-
+  An explicit sufficient condition for log-concavity failure in the independent-set
+  sequence of Galvin's trees, together with the complete diagonal result for
+  every integer t at least 4. Both main results are formally proved in Lean.
+keywords:
+  - independence polynomials
+  - trees
+  - log-concavity
+  - formal verification
+  - Lean

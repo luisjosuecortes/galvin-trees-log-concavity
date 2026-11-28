@@ -1,0 +1,24 @@
+ResearchLab.TreeModel.Vertex (m t : ℕ) : Type
+ResearchLab.TreeModel.Adj {m t : ℕ} (u v : ResearchLab.TreeModel.Vertex m t) : Prop
+ResearchLab.TreeModel.Independent {m t : ℕ} (s : Finset (ResearchLab.TreeModel.Vertex m t)) : Prop
+ResearchLab.TreeModel.independentCount (m t k : ℕ) : ℕ
+ResearchLab.TreeModel.independent_iff_no_adj {m t : ℕ} (s : Finset (ResearchLab.TreeModel.Vertex m t)) :
+  ResearchLab.TreeModel.Independent s ↔ ∀ u ∈ s, ∀ v ∈ s, ¬ResearchLab.TreeModel.Adj u v
+ResearchLab.tree_effective_failure (m t : ℕ) (hm : 3 ≤ m) (ht : 1 ≤ t) (hthreshold : 4 * m ^ 2 * t ≤ 2 ^ t) :
+  ResearchLab.TreeModel.independentCount m t (m * t + 2) ^ 2 <
+    ResearchLab.TreeModel.independentCount m t (m * t + 1) * ResearchLab.TreeModel.independentCount m t (m * t + 3)
+ResearchLab.tree_diagonal_failure (t : ℕ) (ht : 4 ≤ t) :
+  ResearchLab.TreeModel.independentCount t t (t * t + 2) ^ 2 <
+    ResearchLab.TreeModel.independentCount t t (t * t + 1) * ResearchLab.TreeModel.independentCount t t (t * t + 3)
+'ResearchLab.TreeModel.independent_iff_no_adj' depends on axioms: [propext, Quot.sound]
+'ResearchLab.TreeModel.independentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.TreeModel.card_toFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.TreeModel.countPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.TreeModel.countPolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.galvinPolynomial_coeff_tailCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.f2_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.strict_failure_of_coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.four_mul_cube_le_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.finite_diagonal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.tree_effective_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchLab.tree_diagonal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+lean/.lake/
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+verification/replay-*.json
+verification/*-replay.json
+verification/finite-table-check.json
+verification/verification-local.json
+verification/verification-new/
+verification/lean-replay/
+**/__pycache__/

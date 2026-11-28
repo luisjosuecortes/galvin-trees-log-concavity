@@ -1,0 +1,210 @@
+{
+  "status": "EXACT COMPUTATION; NOT YET LEAN VERIFIED",
+  "created_utc": "2026-11-28T06:20:20.471581+00:00",
+  "python": "3.12.3",
+  "arithmetic": "Python arbitrary precision integers",
+  "formula": "((1+2x)^t+x(1+x)^t)^m+x(1+2x)^(m*t)",
+  "methods": [
+    "full polynomial convolution",
+    "independent binomial deficit sum"
+  ],
+  "finite_cases": [
+    {
+      "t": 4,
+      "m": 4,
+      "vertices": 37,
+      "alpha": 20,
+      "index": 18,
+      "counts": [
+        "106768",
+        "2552",
+        "80"
+      ],
+      "strict_gap": "2028736",
+      "count_methods_agree": true
+    },
+    {
+      "t": 5,
+      "m": 5,
+      "vertices": 56,
+      "alpha": 30,
+      "index": 27,
+      "counts": [
+        "46769362",
+        "573580",
+        "14140"
+      ],
+      "strict_gap": "332324762280",
+      "count_methods_agree": true
+    },
+    {
+      "t": 6,
+      "m": 6,
+      "vertices": 79,
+      "alpha": 42,
+      "index": 38,
+      "counts": [
+        "83322125032",
+        "422197785",
+        "7296260"
+      ],
+      "strict_gap": "429688918327074095",
+      "count_methods_agree": true
+    },
+    {
+      "t": 7,
+      "m": 7,
+      "vertices": 106,
+      "alpha": 56,
+      "index": 51,
+      "counts": [
+        "622780374157748",
+        "1107683426668",
+        "12531394036"
+      ],
+      "strict_gap": "6577343692743289276808704",
+      "count_methods_agree": true
+    },
+    {
+      "t": 8,
+      "m": 8,
+      "vertices": 137,
+      "alpha": 72,
+      "index": 66,
+      "counts": [
+        "19402534075902636352",
+        "10952427197029024",
+        "77304446872128"
+      ],
+      "strict_gap": "1379946503149047448376703130004480",
+      "count_methods_agree": true
+    },
+    {
+      "t": 9,
+      "m": 9,
+      "vertices": 172,
+      "alpha": 90,
+      "index": 83,
+      "counts": [
+        "2479111809163978770975230",
+        "421591167397028946168",
+        "1790067642404716056"
+      ],
+      "strict_gap": "4260038719060664141032431571757209717408656",
+      "count_methods_agree": true
+    },
+    {
+      "t": 10,
+      "m": 10,
+      "vertices": 211,
+      "alpha": 110,
+      "index": 102,
+      "counts": [
+        "1283603749562011372359806767576",
+        "64216459435731614034570780",
+        "159427382112263524244640"
+      ],
+      "strict_gap": "200517831799696036563845111840454532318760846613984240",
+      "count_methods_agree": true
+    },
+    {
+      "t": 11,
+      "m": 11,
+      "vertices": 254,
+      "alpha": 132,
+      "index": 123,
+      "counts": [
+        "2675381923106979860632217674240658988",
+        "38964345059189277234705679556955",
+        "55312156595885124894064832715"
+      ],
+      "strict_gap": "146462923698801998289622726990265069286386074406173610552492320395",
+      "count_methods_agree": true
+    },
+    {
+      "t": 12,
+      "m": 12,
+      "vertices": 301,
+      "alpha": 156,
+      "index": 146,
+      "counts": [
+        "22373741264684822876532253766685751718668912",
+        "94336489857095468298101433156749539464",
+        "75238976921228263452923393220163184"
+      ],
+      "strict_gap": "1674478029336595972013554607102191966504641359456988263003301970527859814328512",
+      "count_methods_agree": true
+    },
+    {
+      "t": 13,
+      "m": 13,
+      "vertices": 352,
+      "alpha": 182,
+      "index": 171,
+      "counts": [
+        "749563224683949722302635854647171108124402209832544",
+        "910941828104601330640051928640922808311719104",
+        "402589191262472026820225437646940745241152"
+      ],
+      "strict_gap": "300936237411411375160493239129199418788324543014460633250060248628925578941873165447019087872",
+      "count_methods_agree": true
+    }
+  ],
+  "small_log_concave_cases": [
+    {
+      "t": 0,
+      "coefficients": [
+        1,
+        1
+      ],
+      "log_concave": true
+    },
+    {
+      "t": 1,
+      "coefficients": [
+        1,
+        4,
+        3
+      ],
+      "log_concave": true
+    },
+    {
+      "t": 2,
+      "coefficients": [
+        1,
+        11,
+        45,
+        86,
+        78,
+        28,
+        1
+      ],
+      "log_concave": true
+    },
+    {
+      "t": 3,
+      "coefficients": [
+        1,
+        22,
+        210,
+        1150,
+        4017,
+        9390,
+        14937,
+        16038,
+        11193,
+        4646,
+        920,
+        33,
+        1
+      ],
+      "log_concave": true
+    }
+  ],
+  "induction_base": {
+    "t": 14,
+    "left": 10976,
+    "right": 16384
+  },
+  "reproduce": "See exact coefficient formula and finite binomial sums in pruebas/galvin-proposed.md. Each triple is cross-checked by the two formulas during this generation."
+}

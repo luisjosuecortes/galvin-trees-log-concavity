@@ -1,0 +1,584 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace,etoolbox}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\coef}[2]{[x^{#1}]\,#2}
+\newcommand{\T}{T_{m,t,1}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\ttt}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\paragraph}{\Needspace{5\baselineskip}}{}{}
+\AtBeginEnvironment{theorem}{\Needspace{9\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{8\baselineskip}}
+\AtBeginEnvironment{corollary}{\Needspace{6\baselineskip}}
+\AtBeginEnvironment{proposition}{\Needspace{8\baselineskip}}
+\AtBeginEnvironment{proof}{\Needspace{5\baselineskip}}
+\title{An effective criterion for log-concavity failure in Galvin's trees}
+\author{Luis Josu\'e Cort\'es Anzurez\\[2pt]
+  \normalsize\href{https://github.com/luisjosuecortes}
+  {\texttt{github.com/luisjosuecortes}}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Galvin constructed rooted trees whose independent set sequences fail
+log-concavity away from their last coefficients, and reported computational
+evidence that the diagonal family \(T_{t,t,1}\) fails at \(t^2+2\) for every
+\(t\ge4\). We give an effective sufficient condition: for integers
+\(m\ge3\) and \(t\ge1\), the inequality \(4m^2t\le2^t\) implies a strict
+log-concavity failure at \(mt+2\) in \(T_{m,t,1}\).
+The proof bounds a weighted count of omitted edge components by a finite
+geometric sum. The criterion applies on the diagonal for \(t\ge14\);
+ten exact integer calculations establish the remaining cases \(4\le t\le13\).
+We provide the complete counting argument, reproducible finite certificates,
+and a complete Lean formalization of both results for cardinalities of
+independent vertex subsets of the explicitly defined graph.
+\end{abstract}
+
+\section{The question and the effective result}
+
+For a finite graph \(G\), let \(i_k(G)\) denote the number of independent
+vertex sets of cardinality \(k\), and let \(\alpha(G)\) be the largest such
+cardinality. Its independence polynomial is
+\[
+ I(G;x)=\sum_{k=0}^{\alpha(G)}i_k(G)x^k.
+\]
+A sequence \((a_0,\ldots,a_n)\) is log-concave when
+\(a_k^2\ge a_{k-1}a_{k+1}\) for every \(1\le k<n\).
+We say that log-concavity \emph{fails at \(k\)} when the reverse strict
+inequality holds. The location of such a failure matters: constructing
+trees with failures increasingly far from their final coefficient is a
+different problem from finding a single non-log-concave example.
+
+Galvin's construction \cite{Galvin2026} provides a particularly simple
+family in which this location can be studied. For positive integers
+\(m,t\), define \(T_{m,t,1}\) to have the following distinct vertices:
+\[
+ v,\qquad w_i\ (1\le i\le m),\qquad
+ x_{i,j},y_{i,j}\ (1\le i\le m,\ 1\le j\le t).
+\]
+Its edges, and no others, are
+\[
+ vw_i,\qquad w_ix_{i,j},\qquad x_{i,j}y_{i,j}.
+\]
+Thus the root has \(m\) branches; each branch vertex supports \(t\)
+paths with two additional vertices. The graph is connected and acyclic,
+has \(1+m+2mt\) vertices, and has independence number
+\(\alpha(T_{m,t,1})=m(t+1)\). For the last assertion, taking every \(w_i\)
+and every \(y_{i,j}\) attains that size. A set excluding \(v\) contains
+at most \(t+1\) vertices in each branch; a set containing \(v\) has at
+most \(mt+1\le m(t+1)\) vertices.
+
+\begin{theorem}[Effective parameter range]\label{thm:criterion}
+Let \(m\ge3\) and \(t\ge1\) be integers. If
+\begin{equation}\label{eq:condition}
+ 4m^2t\le2^t,
+\end{equation}
+then
+\begin{equation}\label{eq:failure}
+ i_{mt+2}(T_{m,t,1})^2
+ <
+ i_{mt+1}(T_{m,t,1})\,i_{mt+3}(T_{m,t,1}).
+\end{equation}
+\end{theorem}
+
+The middle index is an interior index because \(m\ge3\) gives
+\(mt+2\le m(t+1)-1\). The parameter range is nonempty; for example,
+\((m,t)=(3,9)\) satisfies \(324\le512\).
+
+\begin{corollary}[The complete diagonal range]\label{cor:diagonal}
+For every integer \(t\ge4\), the independent set sequence of \(T_{t,t,1}\)
+fails log-concavity at \(t^2+2\).
+\end{corollary}
+
+Galvin's Theorem~2.1 establishes failure at \(mt+2\), for sufficiently
+large \(t\), throughout the range \(t\le m\le2^{t/16}\).
+Immediately after that theorem, on page~4 of version~2, he reports
+computational evidence for the diagonal conclusion of
+Corollary~\ref{cor:diagonal}. This is an explicit observation in that
+paper, rather than a numbered conjecture. Our proposed contribution is
+an effective sufficient condition and a proof covering every parameter
+in that observation.
+
+Subsequent work studies other aspects of these failures.
+Bautista-Ramos \cite{Multiple2025} constructs a different family
+\(TG_{m,t}\) with arbitrarily many failures, for fixed \(m\) and
+sufficiently large \(t\).
+Bautista-Ramos, Guill\'en-Galv\'an and G\'omez-Salgado
+\cite{Recurrences2026} obtain recurrence descriptions and families with
+several consecutive failures. Bautista-Ramos \cite{Symmetric2026}
+studies unbounded numbers of failures in spherically symmetric trees
+with a binary branching structure. Fan \cite{Fan2026} constructs
+prescribed and simultaneous failures in trees with perfect matchings.
+A directed comparison of their stated results and relevant updates,
+completed on 28 November 2026, did not locate an equivalent parameter
+criterion or full diagonal result.
+
+\paragraph{Idea of the proof.}
+Sets containing the root supply \(2^{mt}\) sets at size \(mt+1\), but
+none at the next two sizes. For a root-excluding set of size \(mt+2\),
+selecting \(s\) branch vertices forces the omission of exactly \(s-2\)
+components from a collection of \(mt\) edges and isolated vertices.
+After bounding their weighted choices, increasing \(s\) produces a
+geometric factor \(m^2t/2^t\). Condition~\eqref{eq:condition} makes this
+factor at most \(1/4\). Meanwhile, selecting exactly three branch
+vertices gives a lower bound at \(mt+3\). These estimates suffice for
+the strict comparison. The following sections make each count explicit.
+
+\section{Exact counts and the polynomial representation}
+
+We use the convention \(\binom ab=0\) for \(b>a\), with \(a,b\in\N\).
+All independent sets below are vertex sets; selecting either endpoint
+of an edge gives two different choices.
+The following identity is already recorded in
+\cite[Lemma~1, equation~(3)]{Multiple2025}, using the notation
+\(T_{m,t}\) for this same family. Its short proof fixes the counting
+conventions used here; the identity is not claimed as a new result.
+
+\Needspace{16\baselineskip}
+\begin{lemma}[Root decomposition]\label{lem:polynomial}
+For positive integers \(m,t\),
+\begin{equation}\label{eq:P}
+ P_{m,t}(x):=I(T_{m,t,1};x)
+ =\bigl((1+2x)^t+x(1+x)^t\bigr)^m+x(1+2x)^{mt}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First exclude the root. In a fixed branch, excluding \(w_i\) leaves
+\(t\) disjoint edges, each with generating polynomial \(1+2x\).
+Including \(w_i\) excludes all \(x_{i,j}\); the \(t\) vertices
+\(y_{i,j}\) are then free, giving \(x(1+x)^t\). Choices in different
+branches are independent, so their generating polynomials multiply.
+If the root is included, every \(w_i\) is excluded and the remaining
+graph consists of \(mt\) disjoint edges. This contributes
+\(x(1+2x)^{mt}\). These two cases partition all independent sets.
+\end{proof}
+
+Let \(F_k\) count the independent \(k\)-sets that exclude the root.
+The root-containing term of \eqref{eq:P} has degree \(mt+1\), with
+leading coefficient \(2^{mt}\). Consequently
+\begin{equation}\label{eq:root-counts}
+ i_{mt+1}=2^{mt}+F_{mt+1},\qquad
+ i_{mt+2}=F_{mt+2},\qquad i_{mt+3}=F_{mt+3}.
+\end{equation}
+Here and below the argument \(T_{m,t,1}\) of \(i_k\) is suppressed.
+
+For \(A,B,q\in\N\), put
+\begin{equation}\label{eq:D}
+ D(A,B,q)=
+ \sum_{\ell=0}^{q}\binom A\ell\binom B{q-\ell}2^{A-\ell}.
+\end{equation}
+In this formula the summands with \(\ell>A\) are zero; equivalently,
+one may use the truncated natural subtraction \(A-\ell\) in the exponent.
+The number \(D(A,B,q)\) counts choices obtained by omitting \(q\)
+components from \(A\) disjoint edges and \(B\) isolated vertices, and
+selecting one vertex in every retained component. If \(\ell\) omitted
+components are edges, their choices contribute
+\(\binom A\ell\binom B{q-\ell}\); the remaining \(A-\ell\) edges each
+contribute two endpoint choices.
+
+\begin{lemma}[Deficit formula]\label{lem:deficit}
+For \(1\le d\le m\),
+\begin{equation}\label{eq:Fd}
+ F_{mt+d}=
+ \sum_{q=0}^{m-d}\binom m{q+d}
+ D\bigl((m-q-d)t,(q+d)t,q\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose an independent set excludes \(v\) and contains exactly \(s\)
+of the vertices \(w_i\). There are \(\binom ms\) choices of their indices.
+After these choices, the available vertices form \(st\) isolated
+vertices and \((m-s)t\) disjoint edges. Their \(mt\) components provide
+at most one selected vertex each, so the largest possible total size is
+\(mt+s\). To obtain size \(mt+d\), exactly \(s-d\) components must be
+omitted. Thus \(d\le s\le m\). Set \(q=s-d\) and apply
+\eqref{eq:D}. Every set determines \(s\), its chosen branch vertices,
+and all omitted components uniquely, so neither multiplicity nor
+an excluded case remains.
+\end{proof}
+
+The reflected polynomial used in the formal development is
+\begin{equation}\label{eq:Q}
+ Q_{m,t}(x)=
+ \bigl((1+x)^t+x(2+x)^t\bigr)^m
+ +x^{m-1}(2+x)^{mt}.
+\end{equation}
+Writing \(\alpha=m(t+1)\), substitution in \eqref{eq:P} gives the
+polynomial reversal identity
+\[
+ Q_{m,t}(x)=x^\alpha P_{m,t}(1/x).
+\]
+It follows that
+\begin{equation}\label{eq:reverse-coeff}
+ \coef{m-d}{Q_{m,t}}=\coef{mt+d}{P_{m,t}}
+ \qquad(1\le d\le m).
+\end{equation}
+This changes only the representation: low coefficients of \(Q\)
+correspond to the high coefficients of interest in \(P\).
+
+\section{The geometric upper bound}
+
+\begin{lemma}[Unweighted domination]\label{lem:unweight}
+For \(A,B,q\in\N\),
+\[
+ D(A,B,q)\le2^A\binom{A+B}{q}.
+\]
+\end{lemma}
+
+\begin{proof}
+In every nonzero term of \eqref{eq:D}, \(2^{A-\ell}\le2^A\).
+Thus
+\[
+ D(A,B,q)\le
+ 2^A\sum_{\ell=0}^{q}\binom A\ell\binom B{q-\ell}
+ =2^A\binom{A+B}{q}.
+\]
+The last identity counts \(q\)-subsets of a disjoint union of sets
+of sizes \(A\) and \(B\), according to the number of elements in the
+first set. It also covers \(q>A+B\), when both sides vanish.
+\end{proof}
+
+\begin{lemma}[A marked-pair bound]\label{lem:marked}
+If \(q+2\le m\), then
+\[
+ \binom m{q+2}\le\binom m2\,m^q.
+\]
+\end{lemma}
+
+\begin{proof}
+Counting a \((q+2)\)-subset with a distinguished pair in two orders gives
+\[
+ \binom m{q+2}\binom{q+2}2
+ =\binom m2\binom{m-2}q.
+\]
+The factor \(\binom{q+2}2\) is at least one. Also
+\(\binom{m-2}q\le\binom mq\le m^q\); the final inequality follows by
+sending each \(q\)-subset to its ordered list of elements in an ambient
+ordered \(m\)-set. The convention at \(q=0\) gives the same conclusion.
+\end{proof}
+
+\begin{lemma}[Finite geometric estimate]\label{lem:geometric}
+For nonnegative integers \(A,B,n\) with \(4A\le B\), define
+\[
+ S_n(A,B)=\sum_{q=0}^{n}A^qB^{n-q}.
+\]
+Then \(3S_n(A,B)\le4B^n\).
+\end{lemma}
+
+\begin{proof}
+For \(n=0\), the assertion is \(3\le4\), including when \(A\) or \(B\)
+is zero under the convention \(0^0=1\). Separating the term with
+exponent zero on \(A\) gives
+\[
+ S_{n+1}(A,B)=A S_n(A,B)+B^{n+1}.
+\]
+If the assertion holds at \(n\), multiplication by \(A\ge0\) and
+the hypothesis \(4A\le B\) imply
+\[
+ 3S_{n+1}\le4AB^n+3B^{n+1}\le4B^{n+1}.
+\]
+Induction completes the proof without an infinite-series argument.
+\end{proof}
+
+\begin{proposition}[The middle coefficient]\label{prop:middle}
+If \(m\ge2\), \(t\ge1\), and \(4m^2t\le2^t\), then
+\begin{equation}\label{eq:middle}
+ F_{mt+2}\le\frac43\binom m2\,2^{(m-2)t}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:unweight} to \eqref{eq:Fd} with \(d=2\), and then
+apply Lemma~\ref{lem:marked} and \(\binom{mt}q\le(mt)^q\). This gives
+\begin{align*}
+ F_{mt+2}
+ &\le\sum_{q=0}^{m-2}
+    \binom m{q+2}\binom{mt}q\,2^{(m-q-2)t}\\
+ &\le\binom m2\sum_{q=0}^{m-2}
+    (m^2t)^q(2^t)^{m-2-q}\\
+ &=\binom m2 S_{m-2}(m^2t,2^t).
+\end{align*}
+Lemma~\ref{lem:geometric} now proves \eqref{eq:middle}.
+\end{proof}
+
+\section{Strict failure and the diagonal parameters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Equation~\eqref{eq:root-counts} gives \(i_{mt+1}\ge2^{mt}\).
+To obtain a lower bound at \(mt+3\), choose exactly three of the
+vertices \(w_i\), omit no components, and select one vertex in each
+remaining component. This constructs
+\[
+ \binom m3\,2^{(m-3)t}
+\]
+distinct root-excluding sets of the required size. Hence
+\begin{equation}\label{eq:adjacent}
+ i_{mt+1}\ge2^{mt},\qquad
+ i_{mt+3}\ge\binom m3\,2^{(m-3)t}.
+\end{equation}
+Both lower bounds are positive because \(m\ge3\).
+
+For \(m\ge3\), direct cancellation gives
+\begin{equation}\label{eq:binratio}
+ \frac{\binom m2^2}{\binom m3}
+ =\frac{3m(m-1)}{2(m-2)}
+ \le m^2.
+\end{equation}
+The last inequality is equivalent to
+\((2m-1)(m-3)\ge0\). Combining \eqref{eq:middle},
+\eqref{eq:adjacent}, and \eqref{eq:binratio}, we obtain
+\[
+ \frac{i_{mt+2}^2}{i_{mt+1}i_{mt+3}}
+ \le\frac{16}{9}\,
+       \frac{\binom m2^2}{\binom m3}\,2^{-t}
+ \le\frac{16m^2}{9\,2^t}
+ \le\frac{4}{9t}
+ \le\frac49<1.
+\]
+The exponent \(2^{-t}\) arises from
+\(2(m-2)t-mt-(m-3)t=-t\).
+Every division is by a positive number. This proves
+\eqref{eq:failure}.
+\end{proof}
+
+\begin{lemma}[An explicit diagonal threshold]\label{lem:threshold}
+For every integer \(t\ge14\), \(4t^3\le2^t\).
+\end{lemma}
+
+\begin{proof}
+At \(t=14\), the inequality is \(10976\le16384\).
+For \(t\ge4\), writing \(u=t-4\ge0\) yields
+\[
+ 2t^3-(t+1)^3=u^3+9u^2+21u+3>0.
+\]
+Thus \((t+1)^3\le2t^3\). Multiplying an inductive hypothesis
+\(4t^3\le2^t\) by two proves the next case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:diagonal}]
+For \(t\ge14\), apply Lemma~\ref{lem:threshold} and
+Theorem~\ref{thm:criterion} with \(m=t\).
+It remains to check exactly \(t=4,\ldots,13\).
+For these cases define, using the finite sums in \eqref{eq:Fd},
+\[
+ a_t=2^{t^2}+F_{t^2+1},\qquad
+ b_t=F_{t^2+2},\qquad c_t=F_{t^2+3}.
+\]
+The integer bounds in Table~\ref{tab:finite} satisfy
+\(10000b_t^2<U_t a_tc_t\) with \(U_t<10000\).
+They therefore establish \(b_t^2<a_tc_t\) in every remaining case.
+The sums and the certificate checks use only exact integer arithmetic.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact finite certificates for the diagonal parameters.
+The final column is an integer \(U_t\) for which
+\(10000b_t^2<U_ta_tc_t\); it is not a rounded floating-point test.
+The full integer triples are stored in the reproducibility data.}
+\label{tab:finite}
+\begin{tabular}{rrrr}
+\toprule
+\(t\)&Vertices \(1+t+2t^2\)&Failure index \(t^2+2\)&\(U_t\)\\
+\midrule
+4&37&18&7625\\
+5&56&27&4975\\
+6&79&38&2933\\
+7&106&51&1573\\
+8&137&66&800\\
+9&172&83&401\\
+10&211&102&202\\
+11&254&123&103\\
+12&301&146&53\\
+13&352&171&28\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the first triple is
+\((a_4,b_4,c_4)=(106768,2552,80)\), and
+\[
+ a_4c_4-b_4^2=2028736>0.
+\]
+The full coefficient vectors were computed by polynomial convolution
+from \eqref{eq:P}, and the three relevant entries were independently
+computed from \eqref{eq:Fd}; the methods agree for all ten parameters.
+These checks certify the specified finite range. The induction and
+the effective criterion, rather than extrapolation from that range,
+cover all larger parameters.
+
+\section{Formal correspondence and reproducibility}
+
+\paragraph{Current status.}
+The accompanying Lean development uses Lean~4.19.0 and Mathlib at commit
+\ttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
+Both main results have been compiled after deleting all compiled project
+modules. The fixed Mathlib dependency cache was retained.
+The separate transitive axiom audit completed successfully and reports
+exactly \ttt{propext}, \ttt{Classical.choice}, and \ttt{Quot.sound}
+for \ttt{ResearchLab.tree_effective_failure} and
+\ttt{ResearchLab.tree_diagonal_failure}. No admitted lemma, added axiom,
+or external computation oracle occurs in their dependency closure.
+The recorded run is \ttt{verification/lean-2026-11-28}, dated
+28 November 2026; it includes commands, versions, source hashes, and logs.
+
+The formal definition \ttt{weightedDeficit} is exactly \eqref{eq:D},
+with natural-number subtraction. The definition \ttt{f2} is the right
+side of \eqref{eq:Fd} for \(d=2\), indexed by
+\ttt{Finset.range (m - 1)}. The formal polynomial \ttt{reflectedGalvin}
+is \eqref{eq:Q}. Its coefficients at \(m-1,m-2,m-3\) correspond,
+in the reverse order of their indices, to the three coefficients in
+\eqref{eq:failure}. Reversal changes neither their numerical values
+nor the strict product comparison.
+
+The vertex type \ttt{TreeModel.Vertex m t} is
+\(\operatorname{Option}(\operatorname{Fin}m\times
+\operatorname{Option}(\operatorname{Fin}t\times\operatorname{Bool}))\).
+Its four vertex forms correspond to \(v,w_i,x_{i,j},y_{i,j}\).
+The predicate \ttt{Independent} is proved equivalent to the absence
+of adjacent selected vertices for the literal edge relation \ttt{Adj}.
+The formal main statements concern \ttt{independentCount}, the cardinality
+of the independent subsets of a specified size, not an assumed polynomial
+formula. Connectedness, acyclicity, and the formula for \(\alpha\) are
+justified in the mathematical exposition above; they are not presented
+as separately formalized \ttt{SimpleGraph.IsTree} or maximum-size lemmas.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\textwidth}
+                >{\raggedright\arraybackslash}p{0.60\textwidth}}
+\toprule
+Mathematical component&Lean module and declaration\\
+\midrule
+Literal independent subsets&
+\ttt{TreeModel}: \ttt{independent_iff_no_adj},
+\ttt{independentEquiv}, \ttt{card_toFinset}\\
+Polynomial and literal counts&
+\ttt{TreeModel}: \ttt{countPolynomial_eq},
+\ttt{countPolynomial_coeff}\\
+Exact deficit sums&
+\ttt{GalvinDefinitions}: \ttt{weightedDeficit}, \ttt{f2};
+\ttt{TailCounts}: \ttt{tailCount}\\
+Coefficients and reversal&
+\ttt{Coefficients}: \ttt{reflectedGalvin_coeff_tailCount};
+\ttt{Reflection}: \ttt{galvinPolynomial_coeff_tailCount}\\
+Lemmas~\ref{lem:unweight}--\ref{lem:geometric},
+Proposition~\ref{prop:middle}&
+\ttt{GalvinBounds}: \ttt{weightedDeficit_le},
+\ttt{choose_shift_two_le}, \ttt{geometricNumerator_le},
+\ttt{f2_upper_nat}, \ttt{f2_upper}\\
+Strict comparison and threshold&
+\ttt{Threshold}: \ttt{strict_failure_of_coefficient_bounds},
+\ttt{four_mul_cube_le_two_pow}\\
+Cases \(4\le t\le13\)&
+\ttt{FiniteCases}: \ttt{finite_diagonal_failure}\\
+Complete coefficient results&
+\ttt{Main}: \ttt{galvin_effective_failure},
+\ttt{galvin_diagonal_failure}\\
+Theorem~\ref{thm:criterion} and Corollary~\ref{cor:diagonal}&
+\ttt{TreeTheorems}: \ttt{tree_effective_failure},
+\ttt{tree_diagonal_failure}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal arithmetic proof clears positive denominators and works with
+integer or real inequalities. In particular, its geometric lemma proves
+\(3S_n(A,B)\le4B^n\) over \(\N\), so no theorem about convergence of an
+infinite series is imported. The small-parameter proof reduces the
+explicit finite sums and checks the strict inequality in Lean's kernel;
+it uses \ttt{decide}, not \ttt{native_decide}.
+The displayed rational bounds \(U_t/10000\) are supplementary exact
+integer checks and are not additional assumptions in that proof.
+
+\Needspace{10\baselineskip}
+The project directory contains \ttt{lean-toolchain},
+\ttt{lakefile.toml}, and \ttt{lake-manifest.json}, fixing the toolchain
+and resolved dependencies. From the directory \ttt{lean},
+the verification commands are:
+\begin{verbatim}
+lake clean research_lab
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+All three commands returned exit code zero. This is a clean rebuild of
+all local modules with pinned, cached dependencies; it is not a fresh
+compilation of the whole Mathlib library. The default build imports
+\ttt{TreeTheorems}, and \ttt{Audit.lean} prints the main signatures and
+the transitive axioms of twelve critical declarations.
+
+The data file \ttt{verification/galvin_cases.json} records the full
+triples and positive gaps using decimal integer strings.
+Its historical \emph{not yet Lean verified} label records its generation
+time; the final strict finite statements are now kernel-checked.
+The script \ttt{verification/verify_galvin.py} independently builds the
+literal adjacency list and computes its independence polynomial by tree
+dynamic programming. It compares that polynomial with \eqref{eq:P}
+and checks the middle coefficient using \eqref{eq:Fd}.
+The recorded run covers all seventeen diagonal parameters \(0\le t\le16\).
+From the repository root, reproduce it using a fresh output path:
+\begin{verbatim}
+python3 verification/verify_galvin.py --max-t 16 \
+  --output verification/verification-local.json
+\end{verbatim}
+These finite checks use arbitrary-precision integers, require no random
+seed, and support the universal proof without replacing it.
+The separate verifier \ttt{verification/check_finite_table.py}
+recomputes all thirty displayed-case coefficients and all ten rational
+certificates, checks the manuscript's table, and records file hashes:
+\begin{verbatim}
+python3 verification/check_finite_table.py
+\end{verbatim}
+Running this verifier generates
+\ttt{verification/finite-table-check.json}.
+The manuscript is built from \ttt{main.tex} and \ttt{refs.bib}:
+\begin{verbatim}
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+\end{verbatim}
+
+\clearpage
+\section{Scope, limitations, and further questions}
+
+Condition~\eqref{eq:condition} is sufficient: its diagonal threshold is
+\(14\), while the actual failure established here starts at \(4\).
+The proof discards endpoint weights and bounds binomial coefficients by
+powers. Sharper estimates may enlarge the parameter range; determining
+the exact transition as \(m\) varies with \(t\) remains a separate question.
+
+The result proves a failure at one specified index. It does not classify
+all failure indices, establish or refute unimodality, or classify every
+small diagonal polynomial. Quantitative asymptotic consequences of the
+parameter condition are also outside the formally claimed scope of
+this paper. The contribution is a finite, explicit criterion and the
+diagonal statement motivated by Galvin's computational observation.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
